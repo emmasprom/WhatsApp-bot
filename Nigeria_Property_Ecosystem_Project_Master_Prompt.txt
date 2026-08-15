@@ -1,0 +1,230 @@
+MASTER PROJECT ARCHIVE PROMPT
+
+PROJECT TITLE:
+Nigeria Property Ecosystem — WhatsApp Automation System
+
+PROJECT OWNER / CONTEXT:
+We are building a professional WhatsApp automation system for Nigeria Property Ecosystem, which is the ecosystem/community layer of Propsphere.
+
+IMPORTANT:
+This project MUST NOT use n8n.
+
+The automation should be built as a custom application using:
+
+- Meta WhatsApp Cloud API
+- Node.js
+- Express.js
+- Firebase Firestore
+- Firebase Admin SDK
+- A custom admin/support dashboard
+- Secure server-side environment variables and credentials
+
+The system must be designed professionally, securely, and for future expansion.
+
+==================================================
+1. MAIN OBJECTIVE
+==================================================
+
+Build a professional WhatsApp automation system for Nigeria Property Ecosystem.
+
+The ecosystem serves:
+
+1. Buyers
+2. Renters
+3. Property Owners / Landlords
+4. Realtors & Co-brokers
+5. Technicians
+
+The WhatsApp bot should feel personal, simple, conversational and professional.
+It should NOT feel like a complicated machine.
+The system must use ONE WhatsApp entry point through the Meta WhatsApp Cloud API.
+All users enter through the same WhatsApp webhook/entry point and are routed internally based on their responses.
+
+Do NOT create separate WhatsApp triggers or separate bots for:
+- Buyers
+- Renters
+- Realtors
+- Technicians
+- Property Owners
+- Customer Support
+
+==================================================
+2. TECHNOLOGY STACK
+==================================================
+
+Frontend/Admin Dashboard:
+- React or another suitable modern frontend
+
+Backend:
+- Node.js
+- Express.js
+
+WhatsApp:
+- Meta WhatsApp Cloud API
+- WhatsApp webhook (/webhook/whatsapp)
+
+Database:
+- Firebase Firestore
+
+Firebase:
+- Firebase Admin SDK
+- Firebase Authentication where required for the admin dashboard
+
+DO NOT USE:
+- n8n
+- PostgreSQL for Version 1
+- Hard-coded private credentials
+- Publicly exposed Firebase service-account credentials
+
+==================================================
+3. GENERAL SYSTEM ARCHITECTURE
+==================================================
+
+WhatsApp User -> Meta WhatsApp Cloud API -> WhatsApp Webhook -> Node.js / Express Backend -> User Identification -> Firebase Firestore -> Conversation State Engine -> Internal Router -> Community / Customer Support / About Us -> Response Generator -> Meta WhatsApp Cloud API -> WhatsApp User
+
+Firebase stores:
+- Users
+- Conversations
+- Messages
+- Support Enquiries
+- Technicians
+- Support Agents
+- WhatsApp Community Groups
+- Automation Configuration
+- Analytics
+
+==================================================
+4. FIRST-TIME USER FLOW
+==================================================
+
+When a new user sends:
+Hi / Hello / Start / Menu
+
+System checks whether the WhatsApp number already has a saved user record.
+If NEW:
+Send:
+"👋 Welcome to Nigeria Property Ecosystem!
+
+Before we get started, what is your name? 😊"
+
+When the user provides their name, save:
+- Name
+- WhatsApp number
+- User ID
+- Conversation/session
+- Current state
+- Category when known
+- Timestamps
+
+Then respond:
+"Nice to meet you, [Name]! 👋
+
+Welcome to Nigeria Property Ecosystem.
+
+We connect Buyers, Renters, Property Owners, Realtors & Co-brokers, and Technicians across Nigeria.
+
+How can we help you today?"
+
+Then show Main Menu.
+
+==================================================
+5. RETURNING USER
+==================================================
+
+If WhatsApp number already exists and has a saved name:
+DO NOT ask for name again.
+Respond:
+"👋 Welcome back, [Name]!
+
+What would you like to do today?"
+
+Then show Main Menu.
+
+==================================================
+6. MAIN MENU
+==================================================
+
+🏠 Main Menu
+
+1️⃣ Join Our Community
+2️⃣ Customer Support
+3️⃣ About Us
+
+🔙 Reply 9️⃣ to go back
+🏠 Reply 0️⃣ for Main Menu
+
+==================================================
+7. GLOBAL NAVIGATION
+==================================================
+
+0 = Main Menu (from anywhere in conversation)
+9 = Back (at submenu levels, pop navigation stack)
+
+==================================================
+8. JOIN OUR COMMUNITY
+==================================================
+
+🤝 Join Our Community
+
+Please select your category:
+
+1️⃣ Buyer / Renter
+2️⃣ Realtor / Co-broker
+3️⃣ Technician
+4️⃣ Property Owner
+
+🔙 Reply 9️⃣ to go back
+🏠 Reply 0️⃣ for Main Menu
+
+==================================================
+9. BUYER / RENTER (MANDATORY BOTH GROUPS)
+==================================================
+
+A Buyer/Renter MUST be directed to BOTH groups:
+GROUP 1: Buyer & Renter Q&A
+GROUP 2: House Hunter Group
+
+✅ Please join BOTH groups.
+🎉 You’re all set, [Name]!
+
+==================================================
+10. REALTOR / CO-BROKER
+==================================================
+
+Realtor & Co-broking Network group invite.
+
+==================================================
+11. TECHNICIAN & ONBOARDING
+==================================================
+
+Technician Network group invite + onboarding introduction format guide.
+
+==================================================
+12. PROPERTY OWNER
+==================================================
+
+Official Property Owner support line: 09020959061.
+
+==================================================
+13. CUSTOMER SUPPORT & HANDOVER
+==================================================
+
+1️⃣ Property Search
+2️⃣ Property Owner Assistance
+3️⃣ Realtor / Co-broker Assistance
+4️⃣ Technician Assistance
+5️⃣ General Enquiry
+
+Creates support enquiry record, alerts team, and activates humanHandover = true.
+
+==================================================
+14. ABOUT US
+==================================================
+
+Nigeria Property Ecosystem is the ecosystem and community layer of Propsphere.
+Email: 9jaecosystem@gmail.com
+WhatsApp Channel, TikTok @9jaecosystem, Facebook, X @9jaecosystem.
+
+==================================================
+END OF PROJECT ARCHIVE
+==================================================
